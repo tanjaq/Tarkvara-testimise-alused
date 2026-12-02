@@ -336,7 +336,7 @@ write_lesson(13,
   "The test conditions that only exist on mobile",
   "Responsive web testing",
   "Install, upgrade and the app stores"],
- "Build a device matrix and run a mobile test charter against your project or a chosen app on a real phone.",
+ "Pick one app or your own project and try to break it on a real phone.",
 [
 """<section>
   <span class="lbl">Topic 1</span>
@@ -464,8 +464,8 @@ write_lesson(13,
 
 """<section>
   <div class="hw">
-    <h3>Homework 12 &mdash; Mobile Test Charter</h3>
-    <p style="font-size:.68em">Build a device matrix for your project, then run a time-boxed mobile exploratory session on a real device covering interruptions, network and orientation. Report the defects you found.</p>
+    <h3>Homework 12 &mdash; Mobile Testing</h3>
+    <p style="font-size:.68em">Pick one app or your own project and try to break it on a real phone: rotate it, interrupt it, cut the network, change the settings. Report the defects you found.</p>
     <p style="font-size:.62em">Full brief: <a href="homework/hw-12.html">Homework 12</a></p>
   </div>
 </section>""",

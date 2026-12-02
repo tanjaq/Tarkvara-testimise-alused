@@ -225,21 +225,22 @@ HW = [
    criteria=[["Manual work","The keyboard, zoom, contrast, colour and structure checks were actually done"],["Severity","Assigned by user impact, and justified"],["Your own project","At least one accessibility defect in your own project is found and fixed"]],
    resources=[["WCAG 2.2 quick reference","https://www.w3.org/WAI/WCAG22/quickref/"],["axe DevTools","https://www.deque.com/axe/devtools/"],["WAVE","https://wave.webaim.org/"],["Lesson 12 &mdash; Accessibility Testing","../lesson-12.html"]]),
 
- dict(n=12, lesson=13, title="Mobile Test Charter",
-   short="Build a device matrix, then break an app on a real phone with interruptions and bad network.",
+ dict(n=12, lesson=13, title="Mobile Testing",
+   short="Pick one app or your own project and try to break it on a real phone.",
    type="Individual or pair", submit="Teams",
    objective="Test the conditions that only exist once the software is in someone's hand.",
-   steps=["<strong>Part 1 &mdash; device matrix.</strong> For your own project (or a chosen app), decide which devices you would test on. Give five rows: device or class, OS version, screen size, why it is on the list, and what you would prioritise testing there. Include one deliberately old, small and slow device.",
-          "Say where each row would be tested: real device, emulator, or device cloud &mdash; and why.",
-          "<strong>Part 2 &mdash; the session.</strong> Write a charter: <em>Explore &lt;app&gt; under interruption and poor network to discover state-loss defects.</em>",
-          "Time-box it to 45 minutes on a <strong>real phone</strong>. Start a real flow &mdash; a search, a booking, a multi-step form, a checkout.",
-          "During the flow, apply the conditions from the lesson: rotate the device &middot; switch to another app and come back &middot; turn on airplane mode mid-request &middot; switch WiFi to mobile data &middot; let the screen lock &middot; deny a permission and retry &middot; tap the submit button twice quickly &middot; use a very large system font.",
-          "Record what happens each time: state lost, duplicate submission, frozen screen, silent failure, unreadable layout, unreachable button.",
-          "<strong>Part 3 &mdash; report.</strong> Write up your findings as defects with severity, and pick the single worst one to write as a full bug report.",
-          "Note which conditions found the most defects &mdash; that is your priority list for next time."],
-   deliverable="A five-row device matrix with justification, your session notes, the defect list with severities, and one full bug report.",
-   criteria=[["Matrix reasoning","Devices are chosen from real usage considerations, not at random"],["Real device","The session was run on an actual phone, not only an emulator"],["Condition coverage","Interruption, network, orientation and permission conditions were all tried"],["Defects","Real findings with enough detail to reproduce"],["Prioritisation","You can say which conditions were most productive and why"]],
-   resources=[["Lesson 13 &mdash; Mobile Testing","../lesson-13.html"],["Lesson 9 &mdash; charters and tours","../lesson-09.html"]]),
+   steps=["Pick <strong>one app</strong> (a shop, a bank, food delivery, public transport, a news app&hellip;) <strong>or your own project</strong>, and open it on a <strong>real phone</strong>.",
+          "Start a real flow &mdash; a search, a sign-up, a booking, a multi-step form, a checkout &mdash; and try to break it. Some ideas:<ul>"
+          "<li><strong>Rotate</strong> the phone in the middle of the flow.</li>"
+          "<li><strong>Interrupt it:</strong> switch to another app and come back, let the screen lock, get a call or a notification.</li>"
+          "<li><strong>Network:</strong> turn on airplane mode mid-request, switch from WiFi to mobile data.</li>"
+          "<li><strong>Input:</strong> tap a button twice quickly, check whether the on-screen keyboard hides a field or button.</li>"
+          "<li><strong>Settings:</strong> use a very large system font, dark mode, or deny a permission and retry.</li></ul>",
+          "Write down what happens each time &mdash; for example lost data, a duplicate order, a frozen screen, an error with no message, a broken layout, or a button you cannot reach.",
+          "<strong>Report.</strong> List the defects you found: what you did, what happened, and the severity."],
+   deliverable="The app you tested, what you tried, and the defects you found with severity.",
+   criteria=[["Real device","Tested on an actual phone, not only an emulator"],["Variety","Several different kinds of conditions were tried"],["Defects","Real findings with enough detail to reproduce"]],
+   resources=[["Lesson 13 &mdash; Mobile Testing","../lesson-13.html"]]),
 ]
 
 for h in HW:

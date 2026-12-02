@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Homework 12 &ndash; Mobile Test Charter</title>
+<title>Homework 12 &ndash; Mobile Testing</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:#0f0c29;color:#e0e0e0;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;padding:40px 20px;line-height:1.65;}
@@ -38,7 +38,7 @@ footer{margin-top:3em;padding-top:1em;border-top:1px solid rgba(255,255,255,.08)
 <body>
 <div class="wrap">
 <div class="crumb"><a href="../index.html">Course</a> &rsaquo; <a href="index.html">Homework</a> &rsaquo; Homework 12</div>
-<h1>Homework 12 &mdash; Mobile Test Charter</h1>
+<h1>Homework 12 &mdash; Mobile Testing</h1>
 <div class="meta"><span>Individual or pair</span><span>Lesson 13</span><span>Submit: Teams</span></div>
 
 <h2>Objective</h2>
@@ -46,33 +46,26 @@ footer{margin-top:3em;padding-top:1em;border-top:1px solid rgba(255,255,255,.08)
 
 <h2>Task</h2>
 <ol>
-  <li><strong>Part 1 &mdash; device matrix.</strong> For your own project (or a chosen app), decide which devices you would test on. Give five rows: device or class, OS version, screen size, why it is on the list, and what you would prioritise testing there. Include one deliberately old, small and slow device.</li>
-  <li>Say where each row would be tested: real device, emulator, or device cloud &mdash; and why.</li>
-  <li><strong>Part 2 &mdash; the session.</strong> Write a charter: <em>Explore &lt;app&gt; under interruption and poor network to discover state-loss defects.</em></li>
-  <li>Time-box it to 45 minutes on a <strong>real phone</strong>. Start a real flow &mdash; a search, a booking, a multi-step form, a checkout.</li>
-  <li>During the flow, apply the conditions from the lesson: rotate the device &middot; switch to another app and come back &middot; turn on airplane mode mid-request &middot; switch WiFi to mobile data &middot; let the screen lock &middot; deny a permission and retry &middot; tap the submit button twice quickly &middot; use a very large system font.</li>
-  <li>Record what happens each time: state lost, duplicate submission, frozen screen, silent failure, unreadable layout, unreachable button.</li>
-  <li><strong>Part 3 &mdash; report.</strong> Write up your findings as defects with severity, and pick the single worst one to write as a full bug report.</li>
-  <li>Note which conditions found the most defects &mdash; that is your priority list for next time.</li>
+  <li>Pick <strong>one app</strong> (a shop, a bank, food delivery, public transport, a news app&hellip;) <strong>or your own project</strong>, and open it on a <strong>real phone</strong>.</li>
+  <li>Start a real flow &mdash; a search, a sign-up, a booking, a multi-step form, a checkout &mdash; and try to break it. Some ideas:<ul><li><strong>Rotate</strong> the phone in the middle of the flow.</li><li><strong>Interrupt it:</strong> switch to another app and come back, let the screen lock, get a call or a notification.</li><li><strong>Network:</strong> turn on airplane mode mid-request, switch from WiFi to mobile data.</li><li><strong>Input:</strong> tap a button twice quickly, check whether the on-screen keyboard hides a field or button.</li><li><strong>Settings:</strong> use a very large system font, dark mode, or deny a permission and retry.</li></ul></li>
+  <li>Write down what happens each time &mdash; for example lost data, a duplicate order, a frozen screen, an error with no message, a broken layout, or a button you cannot reach.</li>
+  <li><strong>Report.</strong> List the defects you found: what you did, what happened, and the severity.</li>
 </ol>
 
 <h2>Deliverable</h2>
-<div class="box g">A five-row device matrix with justification, your session notes, the defect list with severities, and one full bug report.</div>
+<div class="box g">The app you tested, what you tried, and the defects you found with severity.</div>
 
 <h2>Assessment criteria</h2>
 <table>
   <tr><th>Criterion</th><th>What we look for</th></tr>
-  <tr><td><strong>Matrix reasoning</strong></td><td>Devices are chosen from real usage considerations, not at random</td></tr>
-  <tr><td><strong>Real device</strong></td><td>The session was run on an actual phone, not only an emulator</td></tr>
-  <tr><td><strong>Condition coverage</strong></td><td>Interruption, network, orientation and permission conditions were all tried</td></tr>
+  <tr><td><strong>Real device</strong></td><td>Tested on an actual phone, not only an emulator</td></tr>
+  <tr><td><strong>Variety</strong></td><td>Several different kinds of conditions were tried</td></tr>
   <tr><td><strong>Defects</strong></td><td>Real findings with enough detail to reproduce</td></tr>
-  <tr><td><strong>Prioritisation</strong></td><td>You can say which conditions were most productive and why</td></tr>
 </table>
 
 <h2>Resources</h2>
 <ul>
   <li><a href="../lesson-13.html">Lesson 13 &mdash; Mobile Testing</a></li>
-  <li><a href="../lesson-09.html">Lesson 9 &mdash; charters and tours</a></li>
 </ul>
 
 <footer>Software Testing Fundamentals &middot; Tatjana Kirotar &middot; <span class="esc">press ESC to go back to all lessons</span></footer>
