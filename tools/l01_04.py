@@ -105,8 +105,8 @@ write_lesson(1,
     <div class="card g"><strong>Design inputs</strong>4. Software requirements<br>5. Software architecture</div>
     <div class="card o"><strong>Techniques</strong>6. Static testing<br>7. Black box<br>8. White box</div>
     <div class="card r"><strong>Documentation</strong>9. Defects &amp; exploratory testing<br>10. Test cases &amp; documentation</div>
-    <div class="card p"><strong>Specialised testing</strong>11. Database &amp; SQL<br>12. Accessibility<br>13. Mobile</div>
-    <div class="card"><strong>Bonus lessons</strong>Using AI responsibly<br>Performance testing<br>Application security</div>
+    <div class="card p"><strong>Specialised testing</strong>11. Database &amp; SQL<br>12. Accessibility</div>
+    <div class="card"><strong>Bonus lessons</strong>Mobile testing<br>Using AI responsibly<br>Performance testing<br>Application security</div>
   </div>
   <p style="font-size:.55em;color:#888;margin-top:.6em">The topics and exercises are chosen for what the job market actually expects from a junior QA engineer or developer.</p>
 </section>""",

@@ -15,8 +15,147 @@ def write_bonus(i, fname, title, sub, slides):
     print("wrote", fname, "(%d slides)" % len(body))
 
 
-# ============ BONUS 1: AI ============
-write_bonus(0, "lesson-bonus-ai.html",
+# ============ BONUS 1: MOBILE ============
+write_bonus(0, "lesson-bonus-mobile.html",
+ "Mobile Testing",
+ "Native, hybrid, web &middot; Device coverage &middot; Interruptions &middot; Networks &middot; Permissions &middot; Stores",
+[
+"""<section>
+  <span class="lbl">Topic 1</span>
+  <h3>Four Kinds of Mobile Application</h3>
+  <div class="g2">
+    <div>
+      <div class="card" style="margin-bottom:6px"><strong>Native</strong>Built for one platform (Swift/Kotlin). Fastest, full access to device features. Two code bases, two release cycles, two sets of defects.</div>
+      <div class="card g"><strong>Hybrid / cross-platform</strong>React Native, Flutter. One code base, near-native feel &mdash; but platform-specific defects still appear, usually in exactly the places the framework papers over.</div>
+    </div>
+    <div>
+      <div class="card o" style="margin-bottom:6px"><strong>Mobile web</strong>A website in the phone's browser. No install, no store review &mdash; and no access to most device capabilities.</div>
+      <div class="card p"><strong>PWA</strong>A web app that can be installed and work offline. Test it as a website <em>and</em> as an installed app, because the offline behaviour is a whole extra state.</div>
+    </div>
+  </div>
+  <p style="font-size:.58em;margin-top:.4em">Ask which one you are testing before you write a single test &mdash; it decides your tooling, your device list and half your test conditions.</p>
+</section>""",
+
+"""<section>
+  <span class="lbl">Topic 2</span>
+  <h3>You Cannot Test Every Device</h3>
+  <div class="g3">
+    <div class="card"><strong>Real devices</strong>The only place you see real performance, real battery, real touch and real camera behaviour. Slow to scale, expensive to own.</div>
+    <div class="card g"><strong>Emulators / simulators</strong>Free and fast for layout, flows and OS versions. They lie about performance, sensors, network and anything hardware.</div>
+    <div class="card o"><strong>Device clouds</strong>BrowserStack, Sauce Labs, HeadSpin &mdash; hundreds of real devices, rented by the minute. What most teams actually use.</div>
+  </div>
+  <div class="card" style="margin-top:.6em"><strong>Build a device matrix from data, not opinion</strong>
+    Take your analytics: top OS versions, top screen sizes, top device models, and the oldest version you still support. Cover the top ~80% of your real users, plus one deliberately old, small and slow device &mdash; that is where the defects are.</div>
+</section>""",
+
+"""<section>
+  <span class="lbl">Topic 3</span>
+  <h3>Test Conditions That Only Exist on Mobile</h3>
+  <div class="g3">
+    <div class="card"><strong>Interruptions</strong>Incoming call, alarm, notification, another app taking focus. Does state survive? Does the payment complete?</div>
+    <div class="card g"><strong>Background and foreground</strong>Send the app to the background for 30 seconds, an hour, overnight. Is the session still valid? Is the form still filled in?</div>
+    <div class="card o"><strong>Orientation</strong>Rotate mid-flow, mid-form, mid-upload. Rotation recreates the screen on Android &mdash; a classic state-loss defect.</div>
+  </div>
+  <div class="g3" style="margin-top:8px">
+    <div class="card r"><strong>Network</strong>Offline, airplane mode, 3G, flaky connection, switching WiFi to mobile data mid-request. Retry logic and duplicate submissions live here.</div>
+    <div class="card p"><strong>Permissions</strong>Deny camera, location, notifications, photos. Then grant them later. Then revoke them from settings while the app runs.</div>
+    <div class="card"><strong>Device state</strong>Low battery and battery saver mode, low storage, dark mode, large system font, reduced motion, another language and region.</div>
+  </div>
+</section>""",
+
+"""<section>
+  <span class="lbl">Topic 3</span>
+  <h3>Gestures and Touch</h3>
+  <ul style="font-size:.66em">
+    <li><strong>Touch targets</strong> &mdash; big enough to hit with a thumb, and far enough apart. This is an accessibility criterion too (Lesson 12).</li>
+    <li><strong>Gestures</strong> &mdash; tap, double tap, long press, swipe, pinch, drag. Does a swipe conflict with the system back gesture?</li>
+    <li><strong>Keyboard</strong> &mdash; does the on-screen keyboard cover the field you are typing into? Does the right keyboard type appear for email and numbers?</li>
+    <li><strong>Scrolling</strong> &mdash; is anything unreachable behind a fixed header, a notch or the home indicator?</li>
+    <li><strong>Double submission</strong> &mdash; tap the pay button twice, quickly. On a slow connection users always do.</li>
+  </ul>
+</section>""",
+
+"""<section>
+  <span class="lbl">Topic 4</span>
+  <h3>Responsive Web Testing</h3>
+  <div class="g2">
+    <div class="card"><strong>Test at the breakpoints</strong>Not at random widths &mdash; ask the developers where the CSS breakpoints are, then test just below and just above each one. That is boundary value analysis applied to layout.</div>
+    <div class="card g"><strong>Chrome device mode</strong>DevTools &rarr; toggle device toolbar. Good for layout, breakpoints and throttled network. Not a substitute for a real phone.</div>
+  </div>
+  <p style="font-size:.62em;margin-top:.4em">Then check on a real device: fonts render differently, tap targets feel different, and the on-screen keyboard changes the viewport in ways no emulator reproduces faithfully.</p>
+</section>""",
+
+"""<section>
+  <span class="lbl">Topic 5</span>
+  <h3>Install, Upgrade and the Stores</h3>
+  <div class="g2">
+    <div class="card o"><strong>Lifecycle testing</strong>
+      &middot; Fresh install &mdash; the first-run experience and permission prompts<br>
+      &middot; Upgrade from the previous version, with existing data and an active session<br>
+      &middot; Upgrade from a very old version &mdash; do the data migrations still run?<br>
+      &middot; Uninstall and reinstall &mdash; what is left behind, and should it be?<br>
+      &middot; Deep links and push notifications &mdash; do they open the right screen when the app is closed?</div>
+    <div class="card p"><strong>Store realities</strong>
+      &middot; You cannot hotfix in minutes &mdash; review takes time, so a bad release lives longer<br>
+      &middot; Users do not all update. Old versions must keep working against your API<br>
+      &middot; Store listing content, screenshots and privacy declarations are also things that can be wrong<br>
+      &middot; Crash reports and store reviews are your production monitoring</div>
+  </div>
+</section>""",
+
+"""<section>
+  <span class="lbl">Topic 5</span>
+  <h3>Tools</h3>
+  <div class="g3">
+    <div class="card"><strong>Chrome DevTools device mode</strong>Responsive layout and network throttling. Free, instant.</div>
+    <div class="card g"><strong>Android Studio / Xcode</strong>Emulator and simulator, plus device logs (logcat, Console).</div>
+    <div class="card o"><strong>Appium / Maestro</strong>Mobile test automation &mdash; Maestro is by far the easier place to start.</div>
+  </div>
+  <div class="g3" style="margin-top:8px">
+    <div class="card r"><strong>Charles / Proxyman</strong>See and manipulate the app's network traffic &mdash; the mobile equivalent of the Network tab.</div>
+    <div class="card p"><strong>BrowserStack / Sauce Labs</strong>Real devices on demand for the models you do not own.</div>
+    <div class="card"><strong>TalkBack / VoiceOver</strong>Accessibility on mobile &mdash; the same checks as Lesson 12, on a smaller screen.</div>
+  </div>
+</section>""",
+
+"""<section>
+  <span class="lbl">In-Class Exercise</span>
+  <div class="teams">
+    <h3>Break an App With Your Own Phone</h3>
+    <ul style="font-size:.68em">
+      <li>Take out your phone and pick an app you use often.</li>
+      <li>Charter: <em>Explore &lt;app&gt; under interruption and poor network to discover state-loss defects.</em></li>
+      <li>Start a flow &mdash; a search, a booking, a form. Mid-flow: rotate the device, switch to another app, turn on airplane mode, come back.</li>
+      <li>Note everything that is lost, duplicated, frozen or silently wrong.</li>
+      <li>Compare with the group: which conditions found the most defects?</li>
+    </ul>
+  </div>
+</section>""",
+
+"""<section>
+  <span class="lbl">Self-Check</span>
+  <h3>Can You Answer These?</h3>
+  <ul style="font-size:.68em">
+    <li>Name three things an emulator will not tell you.</li>
+    <li>How would you choose five devices to test on?</li>
+    <li>Give two defects that only appear when the network is flaky.</li>
+    <li>Why does rotation cause state-loss defects?</li>
+    <li>Why is a bad mobile release more expensive than a bad web release?</li>
+  </ul>
+</section>""",
+
+"""<section>
+  <div class="hw">
+    <h3>Optional Homework 12 &mdash; Mobile Testing</h3>
+    <p style="font-size:.68em">Pick one app or your own project and try to break it on a real phone: rotate it, interrupt it, cut the network, change the settings. Report the defects you found.</p>
+    <p style="font-size:.62em">Full brief: <a href="homework/hw-12.html">Homework 12</a></p>
+  </div>
+</section>""",
+])
+
+
+# ============ BONUS 2: AI ============
+write_bonus(1, "lesson-bonus-ai.html",
  "Using AI Responsibly in Testing",
  "The rules &middot; Four things AI is good at &middot; Four ways it quietly fails &middot; Prompting &middot; Testing AI features",
 [
@@ -260,8 +399,8 @@ write_bonus(0, "lesson-bonus-ai.html",
 ])
 
 
-# ============ BONUS 2: PERFORMANCE ============
-write_bonus(1, "lesson-bonus-performance.html",
+# ============ BONUS 3: PERFORMANCE ============
+write_bonus(2, "lesson-bonus-performance.html",
  "Performance Testing",
  "Response time &middot; Throughput &middot; Resource utilization &middot; Load, stress and endurance tests",
 [
@@ -376,8 +515,8 @@ write_bonus(1, "lesson-bonus-performance.html",
 ])
 
 
-# ============ BONUS 3: SECURITY ============
-write_bonus(2, "lesson-bonus-security.html",
+# ============ BONUS 4: SECURITY ============
+write_bonus(3, "lesson-bonus-security.html",
  "Application Security",
  "CIA &middot; OWASP Top 10 and ASVS &middot; Injection, XSS, authentication, business logic",
 [

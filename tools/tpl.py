@@ -90,9 +90,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDe
 </html>
 """
 
-TOTAL = 13
+TOTAL = 12
 
-BONUS = ["lesson-bonus-ai.html", "lesson-bonus-performance.html", "lesson-bonus-security.html"]
+BONUS = ["lesson-bonus-mobile.html", "lesson-bonus-ai.html", "lesson-bonus-performance.html", "lesson-bonus-security.html"]
 
 def nav_for(n):
     parts = []
@@ -102,7 +102,7 @@ def nav_for(n):
     if n < TOTAL:
         parts.append('<a href="lesson-%02d.html">L%d &rarr;</a>' % (n+1, n+1))
     else:
-        parts.append('<a href="lesson-bonus-ai.html">Bonus &rarr;</a>')
+        parts.append('<a href="%s">Bonus &rarr;</a>' % BONUS[0])
     return "".join(parts)
 
 def nav_bonus(i):
@@ -110,7 +110,7 @@ def nav_bonus(i):
     if i > 0:
         parts.append('<a href="%s">&larr; Bonus</a>' % BONUS[i-1])
     else:
-        parts.append('<a href="lesson-13.html">&larr; L13</a>')
+        parts.append('<a href="lesson-%02d.html">&larr; L%d</a>' % (TOTAL, TOTAL))
     parts.append('<a href="index.html">&#8617; All lessons</a>')
     if i < len(BONUS) - 1:
         parts.append('<a href="%s">Bonus &rarr;</a>' % BONUS[i+1])

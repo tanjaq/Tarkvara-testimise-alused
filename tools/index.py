@@ -14,8 +14,7 @@ LESSONS = [
  (9,"Defect Management &amp; Exploratory Testing",["Charters","Tours","Bug reports","RCA"],"l9","HW 8",""),
  (10,"Test Cases &amp; Documentation",["Test cases","Regression","SRS review"],"l1","HW 9",""),
  (11,"Database &amp; SQL Testing",["SQL","Integrity","Migrations","Test data"],"l2","HW 10",""),
- (12,"Accessibility Testing",["WCAG","POUR","Keyboard","Contrast"],"l3","HW 11",""),
- (13,"Mobile Testing",["Devices","Interruptions","Network","Stores"],"l4","HW 12"," &middot; Last lesson"),
+ (12,"Accessibility Testing",["WCAG","POUR","Keyboard","Contrast"],"l3","HW 11"," &middot; Last lesson"),
 ]
 COLORS = {"l1":"#4fc3f7","l2":"#81c784","l3":"#ffb74d","l4":"#e57373","l5":"#ce93d8",
           "l6":"#4fc3f7","l7":"#81c784","l8":"#ffb74d","l9":"#e57373"}
@@ -33,6 +32,7 @@ for n, title, tags, cls, hw, sub in LESSONS:
   </a>""" % (n, cls, badge, n, sub, title, tg))
 
 BONUS = [
+ ("lesson-bonus-mobile.html", "Mobile Testing", ["Devices","Interruptions","Network","Stores"], "#e57373"),
  ("lesson-bonus-ai.html", "Using AI Responsibly in Testing", ["Good uses","Silent failures","Prompting","Testing AI"], "#ce93d8"),
  ("lesson-bonus-performance.html", "Performance Testing", ["Response time","Throughput","Load / stress"], "#4fc3f7"),
  ("lesson-bonus-security.html", "Application Security", ["CIA","OWASP","Injection","XSS"], "#81c784"),
@@ -88,7 +88,7 @@ footer{text-align:center;color:#555;font-size:.65em;margin-top:3.4em;line-height
 </head>
 <body>
 <h1>Software Testing Fundamentals</h1>
-<p class="subtitle">13 lessons + 3 bonus lessons &middot; manual testing, from the quality mindset to mobile</p>
+<p class="subtitle">12 lessons + 4 bonus lessons &middot; manual testing, from the quality mindset to accessibility</p>
 <p class="track">Meeting every other week? <a href="compact/index.html">Compact track &mdash; the same course in 6 sessions &rarr;</a></p>
 
 <div class="sechead">Lessons</div>
@@ -108,7 +108,7 @@ footer{text-align:center;color:#555;font-size:.65em;margin-top:3.4em;line-height
 <div class="cta">
   <a href="homework/index.html">
     <div>
-      <div class="big">Homework &mdash; all 12 assignments</div>
+      <div class="big">Homework &mdash; 11 assignments + 1 optional</div>
       <div class="sm">Task, deliverable and assessment criteria for every assignment</div>
     </div>
     <div class="arrow">&rarr;</div>

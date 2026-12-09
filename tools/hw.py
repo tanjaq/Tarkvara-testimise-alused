@@ -225,8 +225,8 @@ HW = [
    criteria=[["Manual work","The keyboard, zoom, contrast, colour and structure checks were actually done"],["Severity","Assigned by user impact, and justified"],["Your own project","At least one accessibility defect in your own project is found and fixed"]],
    resources=[["WCAG 2.2 quick reference","https://www.w3.org/WAI/WCAG22/quickref/"],["axe DevTools","https://www.deque.com/axe/devtools/"],["WAVE","https://wave.webaim.org/"],["Lesson 12 &mdash; Accessibility Testing","../lesson-12.html"]]),
 
- dict(n=12, lesson=13, title="Mobile Testing",
-   short="Pick one app or your own project and try to break it on a real phone.",
+ dict(n=12, lesson=0, title="Mobile Testing (optional)",
+   short="Optional, goes with the mobile testing bonus lesson. Pick one app or your own project and try to break it on a real phone.",
    type="Individual or pair", submit="Teams",
    objective="Test the conditions that only exist once the software is in someone's hand.",
    steps=["Pick <strong>one app</strong> (a shop, a bank, food delivery, public transport, a news app&hellip;) <strong>or your own project</strong>, and open it on a <strong>real phone</strong>.",
@@ -240,8 +240,11 @@ HW = [
           "<strong>Report.</strong> List the defects you found: what you did, what happened, and the severity."],
    deliverable="The app you tested, what you tried, and the defects you found with severity.",
    criteria=[["Real device","Tested on an actual phone, not only an emulator"],["Variety","Several different kinds of conditions were tried"],["Defects","Real findings with enough detail to reproduce"]],
-   resources=[["Lesson 13 &mdash; Mobile Testing","../lesson-13.html"]]),
+   resources=[["Bonus lesson &mdash; Mobile Testing","../lesson-bonus-mobile.html"]]),
 ]
+
+def lesson_label(h):
+    return "Lesson %d" % h["lesson"] if h["lesson"] else "Bonus lesson"
 
 for h in HW:
     steps = "\n".join("  <li>%s</li>" % s for s in h["steps"])
@@ -250,7 +253,7 @@ for h in HW:
     if h["resources"]:
         res = "<h2>Resources</h2>\n<ul>\n" + "\n".join('  <li><a href="%s">%s</a></li>' % (u, t) for t, u in h["resources"]) + "\n</ul>"
     body = """<h1>Homework %d &mdash; %s</h1>
-<div class="meta"><span>%s</span><span>Lesson %d</span><span>Submit: %s</span></div>
+<div class="meta"><span>%s</span><span>%s</span><span>Submit: %s</span></div>
 
 <h2>Objective</h2>
 <p>%s</p>
@@ -270,19 +273,19 @@ for h in HW:
 </table>
 
 %s
-""" % (h["n"], h["title"], h["type"], h["lesson"], h["submit"], h["objective"], steps, h["deliverable"], crit, res)
+""" % (h["n"], h["title"], h["type"], lesson_label(h), h["submit"], h["objective"], steps, h["deliverable"], crit, res)
     crumb = '<a href="../index.html">Course</a> &rsaquo; <a href="index.html">Homework</a> &rsaquo; Homework %d' % h["n"]
     open(os.path.join(OUT, "homework", "hw-%02d.html" % h["n"]), "w").write(
         page("Homework %d &ndash; %s" % (h["n"], h["title"]), body, crumb))
 
 cards = "\n".join("""  <a href="hw-%02d.html" class="hwcard">
-    <div class="n">Homework %d &middot; Lesson %d</div>
+    <div class="n">Homework %d &middot; %s</div>
     <div class="t">%s</div>
     <div class="d">%s</div>
-  </a>""" % (h["n"], h["n"], h["lesson"], h["title"], h["short"]) for h in HW)
-rows = "\n".join("  <tr><td>%d</td><td><a href=\"hw-%02d.html\">%s</a></td><td>%s</td><td>%s</td></tr>" % (h["lesson"], h["n"], h["title"], h["type"], h["submit"]) for h in HW)
+  </a>""" % (h["n"], h["n"], lesson_label(h), h["title"], h["short"]) for h in HW)
+rows = "\n".join("  <tr><td>%s</td><td><a href=\"hw-%02d.html\">%s</a></td><td>%s</td><td>%s</td></tr>" % (h["lesson"] or "Bonus", h["n"], h["title"], h["type"], h["submit"]) for h in HW)
 body = """<h1>Homework</h1>
-<div class="meta">12 assignments &middot; group work, pair work and individual exercises</div>
+<div class="meta">11 assignments + 1 optional &middot; group work, pair work and individual exercises</div>
 <p>Each assignment has a full brief with the task, what to hand in and how it is assessed. The group project runs through the whole course: requirements (Lesson 4) &rarr; architecture (Lesson 5) &rarr; test cases (Lesson 10) all land in the same SRS document. Lesson 1 has no homework &mdash; just something to think about.</p>
 
 <h2>Course materials used by the assignments</h2>

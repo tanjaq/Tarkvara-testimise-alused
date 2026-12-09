@@ -1,10 +1,10 @@
 # Software Testing Fundamentals
 
-Course materials for the software testing fundamentals course — manual testing, from the quality mindset through to mobile.
+Course materials for the software testing fundamentals course — manual testing, from the quality mindset through to accessibility.
 
 ## 🌐 Live course
 
-**Full course** — 13 lessons, 3 bonus lessons, 12 homework assignments
+**Full course** — 12 lessons, 4 bonus lessons, 11 homework assignments + 1 optional
 **https://tanjaq.github.io/Tarkvara-testimise-alused/**
 
 **Compact track** — the same course in 6 sessions with 5 homework assignments, for groups meeting every other week
@@ -15,7 +15,8 @@ Course materials for the software testing fundamentals course — manual testing
 | Path | What it is |
 |---|---|
 | `index.html` | Course homepage with all lesson cards |
-| `lesson-01.html` … `lesson-13.html` | The thirteen lesson presentations |
+| `lesson-01.html` … `lesson-12.html` | The twelve lesson presentations |
+| `lesson-bonus-mobile.html` | Bonus — mobile testing |
 | `lesson-bonus-ai.html` | Bonus — using AI responsibly in testing |
 | `lesson-bonus-performance.html` | Bonus — performance testing |
 | `lesson-bonus-security.html` | Bonus — application security |
@@ -44,7 +45,7 @@ Lessons are reveal.js presentations. Use **→** to move between slides and **ES
 | 10 | Test Cases & Documentation | User story → requirement → test case · re-testing · regression · test management tools |
 | 11 | Database & SQL Testing | SQL for testers · data integrity · constraints · migrations · test data |
 | 12 | Accessibility Testing | WCAG 2.2 · POUR · keyboard · contrast · screen readers · automated vs manual |
-| 13 | Mobile Testing | Native/hybrid/web · device matrix · interruptions · network · permissions · stores |
+| ★ | Bonus — Mobile Testing | Native/hybrid/web · device matrix · interruptions · network · permissions · stores |
 | ★ | Bonus — Using AI Responsibly | Good and bad worked examples · prompting for testers · testing AI features |
 | ★ | Bonus — Performance Testing | Response time · throughput · resource utilization · load, stress, endurance |
 | ★ | Bonus — Application Security | CIA · OWASP Top 10, ASVS, WSTG · injection · XSS · business logic |
@@ -69,7 +70,7 @@ Full briefs with assessment criteria: **[homework/](homework/index.html)**
 | 10 | 9 | Test plan + test cases for your project | Group project | Teams |
 | 11 | 10 | SQL verification — shop database | Individual / pair | Teams |
 | 12 | 11 | Accessibility audit | Individual / pair | Teams |
-| 13 | 12 | Mobile test charter | Individual / pair | Teams |
+| Bonus | 12 | Mobile testing (optional) | Individual / pair | Teams |
 
 The group project runs through the whole course: requirements (L4) → architecture (L5) → test plan and test cases (L10) all land in the same SRS document.
 

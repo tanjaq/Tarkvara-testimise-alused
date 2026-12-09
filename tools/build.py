@@ -17,7 +17,7 @@ STEPS = [
     ("l03_05.py", "lessons 3-5"),
     ("l06_08.py", "lessons 6-8"),
     ("l09_10.py", "lessons 9-10"),
-    ("l11_13.py", "lessons 11-13"),
+    ("l11_13.py", "lessons 11-12"),
     ("bonus.py",  "bonus lessons"),
     ("hw.py",     "homework pages"),
     ("index.py",  "course homepage"),

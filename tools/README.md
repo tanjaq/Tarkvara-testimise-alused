@@ -34,7 +34,7 @@ just make it deliberately, because the two approaches cannot both be true.
 | `l03_05.py` | `lesson-03.html` … `lesson-05.html` |
 | `l06_08.py` | `lesson-06.html` … `lesson-08.html` |
 | `l09_10.py` | `lesson-09.html`, `lesson-10.html` |
-| `l11_13.py` | `lesson-11.html` … `lesson-13.html` |
+| `l11_13.py` | `lesson-11.html`, `lesson-12.html` |
 | `bonus.py` | `lesson-bonus-ai.html`, `lesson-bonus-performance.html`, `lesson-bonus-security.html` |
 | `hw.py` | `homework/index.html` and `homework/hw-01.html` … `hw-12.html` |
 | `index.py` | `index.html` — the course homepage cards and badges |
